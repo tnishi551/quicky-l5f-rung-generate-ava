@@ -1,0 +1,57 @@
+{
+    // Specifies the version of the debug configuration format
+    "version": "0.2.0",
+    // Array of debug configurations available in VS Code
+    "configurations": [
+        {
+            // ===== DEBUG CURRENT FILE =====
+            "name": "Python: Current File",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            // Sets the PYTHONPATH to include parent project directories for imports
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}${pathSeparator}${workspaceFolder}/..${pathSeparator}${workspaceFolder}/../.."
+            },
+            "cwd": "${fileDirname}"
+        },
+        {
+            // ===== DEBUG MAIN PROJECT FILE =====
+            "name": "Python: Main File",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}${pathSeparator}${workspaceFolder}/../../"
+            },
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            // ===== DEBUG MODULE =====
+            "name": "Python: Module",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "${input:moduleName}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}${pathSeparator}${workspaceFolder}/../../"
+            },
+            "cwd": "${workspaceFolder}"
+        }
+    ],
+    // Defines variables that require user input during debugging
+    "inputs": [
+        {
+            // Prompt for module name
+            "id": "moduleName",
+            "description": "Enter module name:",
+            "default": "",
+            "type": "promptString"
+        }
+    ]
+}
